@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة العائد 19%</title>
+<style>
+body{font-family:Arial;text-align:center;padding:20px;direction:rtl;background:#f5f5f5}
+.box{background:white;padding:20px;border-radius:12px;max-width:400px;margin:auto;box-shadow:0 0 10px #ccc}
+input,button{width:100%;padding:12px;margin-top:10px;font-size:16px}
+button{background:#2e7d32;color:white;border:none;border-radius:8px}
+.result{font-size:20px;font-weight:bold;margin-top:15px}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>🧮 حاسبة العائد الشهري 19%</h3>
+
+<input type="number" id="amount" placeholder="المبلغ الحالي">
+<input type="number" id="months" placeholder="عدد الشهور">
+
+<button onclick="calc()">احسب</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calc(){
+ let a=parseFloat(document.getElementById("amount").value);
+ let m=parseFloat(document.getElementById("months").value);
+
+ if(isNaN(a)||isNaN(m)){
+  result.innerText="اكتب أرقام صحيحة";
+  return;
+ }
+
+ let r=0.19/12;
+ let f=a*Math.pow((1+r),m);
+
+ result.innerText="المبلغ المتوقع = "+f.toFixed(2)+" جنيه";
+}
+</script>
+
+</body>
+</html>
